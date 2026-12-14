@@ -1,0 +1,12 @@
+# Goatling
+- Contract: docs/ARCHITECTURE.md; measured exceptions: docs/DEVIATIONS.md; results: docs/PROGRESS.md.
+- LIVE APP: never write build/, run plain ./build.sh, or pkill/killall Goatling. The user is using build/Goatling.app.
+- Build only: GOATLING_BUILD_DIR=build-dev ./build.sh; add --debug for debug. Do not launch GUI from this sandbox.
+- Test: ./tools/test.sh (Swift 6, fake keys, mocked HTTP, no network). Signature: codesign --verify --verbose=1 build-dev/Goatling.app.
+- Phase 2 live API checks (orchestrator only): GOATLING_BUILD_DIR=build-dev ./tools/verify-phase2.sh transcribe|llm|cached|export. Never run these in the sandbox.
+- Outside media checks: GOATLING_BUILD_DIR=build-dev ./tools/verify-m3.sh all; GOATLING_BIN overrides the executable.
+- CLI: build-dev/Goatling.app/Contents/MacOS/Goatling --headless probe|project-roundtrip|m2-check|composition-check|export-check|e2e|cancel-export|assembly-check|timing-quality|project-export.
+- Sandbox blocks GUI/decoded media/encoding/network. Finish authorized implementation and hand those checks to the orchestrator.
+- Never inspect real API key files; tests use fake keys. No dependencies, app ffmpeg calls, media in repo, commits or pushes.
+- Isolated GUI checks (orchestrator only): launch build-dev/Goatling.app with --args --root <scratch-library> --open-project <UUID>; never open development UI against the running user library.
+- Phase 4: GOATLING_BUILD_DIR=build-dev ./tools/verify-phase4.sh inspect|composition is read-only; refine|install|export are orchestrator-only. Shift-K restores; Return formats the script.

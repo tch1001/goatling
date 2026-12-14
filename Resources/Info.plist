@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Goatling</string>
+<key>CFBundleDisplayName</key><string>Goatling</string>
+<key>CFBundleExecutable</key><string>Goatling</string>
+<key>CFBundleIdentifier</key><string>com.goatling.app</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.1</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+<key>LSMinimumSystemVersion</key><string>15.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSDesktopFolderUsageDescription</key><string>Goatling reads videos you import from Desktop.</string>
+<key>NSDocumentsFolderUsageDescription</key><string>Goatling reads videos you import from Documents.</string>
+<key>NSDownloadsFolderUsageDescription</key><string>Goatling reads videos you import from Downloads.</string>
+<key>NSRemovableVolumesUsageDescription</key><string>Goatling reads referenced videos on external drives.</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>Goatling uses on-device speech recognition to improve word timing. Your audio stays on this Mac.</string>
+</dict></plist>
